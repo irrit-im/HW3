@@ -61,7 +61,14 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n >= this.coefficients.length) {
+			double[] expanded = new double[n + 1];
+			for (int i = 0; i < this.coefficients.length; i++) {
+				expanded[i] = this.coefficients[i];
+			}
+			this.coefficients = expanded;
+		}
+		this.coefficients[n] = c;
 	}
 
 	/*
@@ -111,8 +118,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = this.getDegree();
+		if (degree == 0) {
+			return new Polynomial();
+		}
+		double[] result = new double[degree];
+		for (int i = 1; i <= degree; i++) {
+			result[i - 1] = i * this.getCoefficient(i);
+		}
+		return new Polynomial(result);
 	}
 
 	/*
@@ -121,7 +135,8 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial first = this.getFirstDerivation();
+		Polynomial second = first.getFirstDerivation();
+		return first.computePolynomial(x) == 0.0 && second.computePolynomial(x) != 0.0;
 	}
 }
